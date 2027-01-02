@@ -3,7 +3,8 @@
 
 #include <stddef.h>
 
-typedef size_t (*clib_random_fn)(void);
+typedef size_t CLUINT;
+typedef CLUINT (*clib_random_fn)(void);
 
 // a list of all possible const in random for the following:
 // - errors
@@ -21,10 +22,10 @@ typedef enum {
 // py prefix stands for Payload
 typedef struct {
   en_clib_random state;
-  size_t seed;
-  size_t mod;
-  size_t mult;
-  size_t inc;
+  CLUINT seed;
+  CLUINT mod;
+  CLUINT mult;
+  CLUINT inc;
 } _py_CLIBRandom;
 
 // we do not define parameters to function declaration becuase
@@ -39,5 +40,11 @@ void cn_clib_random();
 
 // this will call the random function algorithm
 extern clib_random_fn clib_random;
+
+CLUINT clib_gen_seed();
+extern _py_CLIBRandom clib_random_payload;
+
+#define clib_set_seed(SEED) clib_random_payload.seed = SEED
+#define clib_get_seed() clib_random_payload.seed
 
 #endif
